@@ -1,0 +1,24 @@
+:root {
+  /* Brand */
+  --gc-brand-blue: #4A90E2;
+  --gc-brand-blue-dark: #3B7BD6;
+  --gc-brand-blue-light: #EAF3FF;
+
+  /* Accent */
+  --gc-accent-cyan: #67C9D8;
+  --gc-accent-green: #65C7A5;
+  --gc-accent-orange: #F4B45F;
+
+  /* Surfaces */
+  --gc-page-bg: #F7FAFE;
+  --gc-surface: #FFFFFF;
+  --gc-surface-soft: #F5F9FF;
+  --gc-border: #DCE8F5;
+
+  /* Text */
+  --gc-text-primary: #243447;
+  --gc-text-secondary: #5B6B7A;
+
+  /* Deep background */
+  --gc-deep-blue: #203B5C;
+}
