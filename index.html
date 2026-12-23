@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="小派是派森诺科研助手，帮你查文献、解读论文、准备组会，也能整理研究方案、图表、稿件和技术交底书。">
+  <title>小派 · 派森诺科研助手 — 派森诺基因云</title>
+  <link rel="icon" href="data:,">
+
+<style>
+:root {
+  --brand-blue: #4A90E2;
+  --brand-blue-dark: #3B7BD6;
+  --brand-blue-deep: #245a9e;
+  --brand-blue-light: #EAF3FF;
+  --brand-cyan: #67C9D8;
+  --brand-green: #65C7A5;
+  --brand-orange: #F4B45F;
+  --surface: #FFFFFF;
+  --surface-soft: #F5F9FF;
+  --page-bg: #F7FAFE;
+  --text-primary: #243447;
+  --text-secondary: #5B6B7A;
+  --border: #DCE8F5;
+  --shadow: 0 18px 50px rgba(47, 98, 151, .13);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--text-primary); background: var(--page-bg); font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.skip { position: fixed; top: -100px; left: 16px; z-index: 20; padding: 8px 12px; background: var(--brand-blue); color: white; border-radius: 8px; }
+.skip:focus { top: 16px; }
+.wrap, .page-width { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(247,250,254,.88); border-bottom: 1px solid rgba(220,232,245,.9); backdrop-filter: blur(18px); }
+.nav { min-height: 74px; display: flex; align-items: center; gap: 28px; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.wordmark svg { width: 35px; height: 35px; flex: none; }
+.wordmark strong { font-size: 20px; letter-spacing: .03em; }
+.wordmark span { color: var(--text-secondary); font-size: 13px; }
+#site-menu { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 24px; }
+.nav-links, .nav-actions { display: flex; align-items: center; gap: 24px; }
+.nav-links a, .nav-actions a { color: var(--text-secondary); font-size: 14px; transition: color .2s ease; }
+.nav-links a:hover, .nav-actions a:hover { color: var(--brand-blue-dark); }
+.nav-actions { margin-left: auto; gap: 16px; }
+.account-link { display: inline-flex; align-items: center; gap: 5px; }
+.btn, .btn-secondary, .line-action { border: 0; border-radius: 999px; padding: 11px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.btn { background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-dark)); color: white; box-shadow: 0 10px 22px rgba(74,144,226,.25); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(74,144,226,.32); }
+.btn-secondary { color: var(--brand-blue-dark); background: var(--brand-blue-light); }
+.btn-secondary:hover { background: #dcecff; }
+.line-action { padding: 7px 12px; background: transparent; color: var(--brand-blue-dark); border: 1px solid var(--border); font-size: 13px; }
+.nav-download-btn { padding: 9px 16px; font-size: 14px; white-space: nowrap; }
+#menu-toggle { display: none; border: 0; background: transparent; color: var(--text-primary); }
+#menu-toggle svg:last-child { display: none; }
+.opening { display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(32px, 6vw, 92px); align-items: center; min-height: 625px; padding: 72px 0 88px; }
+.opening-copy { position: relative; z-index: 1; }
+.opening h1 { margin: 0; font-size: clamp(48px, 6.3vw, 82px); line-height: 1.08; letter-spacing: -.055em; font-weight: 800; }
+.understroke { color: var(--brand-blue); position: relative; display: inline-block; }
+.understroke svg { position: absolute; left: 0; right: 0; width: 100%; height: 12px; bottom: -2px; color: var(--brand-cyan); }
+.lead { margin: 28px 0 30px; color: var(--text-secondary); font-size: 18px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.reel { position: relative; min-height: 420px; border: 1px solid #cfe0f3; border-radius: 34px; overflow: hidden; background: linear-gradient(145deg, #fdfefe 0%, #eaf3ff 58%, #d9f4f2 100%); box-shadow: var(--shadow); }
+.reel-screen { width: 100%; height: 100%; min-height: 420px; padding: 0; border: 0; background: transparent; text-align: left; }
+.reel-visual { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 22% 15%, rgba(255,255,255,.98), transparent 35%), linear-gradient(145deg,#eef7ff 4%,#dcecff 60%,#dff8f1 100%); }
+.reel-glow { position: absolute; width: 420px; height: 420px; top: -140px; right: -110px; background: radial-gradient(circle, rgba(103,201,216,.5), transparent 67%); filter: blur(4px); }
+.reel-grid { position: absolute; inset: 14% -10% 7% 33%; opacity: .38; background: linear-gradient(90deg, rgba(74,144,226,.26) 1px, transparent 1px), linear-gradient(rgba(74,144,226,.23) 1px, transparent 1px); background-size: 38px 38px; transform: perspective(540px) rotateX(54deg) rotateZ(-15deg); transform-origin: center bottom; }
+.reel-card { position: absolute; left: 13%; top: 28%; width: 210px; padding: 24px 25px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.84); box-shadow: 0 22px 40px rgba(50,103,157,.14); display: grid; gap: 6px; }
+.reel-card strong { color: var(--brand-blue-deep); font-size: 25px; letter-spacing: -.03em; }
+.reel-card small { color: var(--text-secondary); font-size: 13px; }
+.reel-card-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--brand-green); box-shadow: 18px 0 var(--brand-cyan), 36px 0 var(--brand-orange); margin-bottom: 14px; }
+.reel-orbit { position: absolute; border: 1.5px solid rgba(74,144,226,.38); border-radius: 50%; transform: rotate(-22deg); }
+.orbit-a { width: 390px; height: 140px; right: -42px; top: 36%; }
+.orbit-b { width: 470px; height: 170px; right: -85px; top: 32%; border-color: rgba(101,199,165,.36); }
+.reel-info { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; color: var(--text-primary); background: linear-gradient(180deg, transparent, rgba(255,255,255,.86) 35%); }
+.reel-watch { border: 0; background: transparent; color: var(--brand-blue-deep); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.reel-watch span { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-blue); color: white; }
+#toggle-reel, .scene-toggle { border: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--brand-blue-deep); background: rgba(255,255,255,.84); }
+#toggle-reel svg:last-child, .scene-toggle svg:last-child { display: none; }
+.advantages { background: var(--surface); border-block: 1px solid var(--border); }
+.advantages .page-width { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding: 42px 0; }
+.advantages article { display: flex; gap: 16px; align-items: flex-start; }
+.advantages svg { width: 74px; height: 74px; flex: none; overflow: visible; stroke: var(--brand-blue-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.advantages svg .tint, .setup-steps svg .tint { fill: var(--brand-blue-light); stroke: var(--brand-blue); }
+.advantages svg .paper, .setup-steps svg .paper { fill: #fff; stroke: var(--brand-blue-deep); }
+.advantages h2 { margin: 4px 0 5px; font-size: 18px; }
+.advantages p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+section.page-width, .process { padding: 96px 0; }
+.section-title { max-width: 690px; }
+.kicker { margin: 0 0 9px; color: var(--brand-blue); font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.section-title h2 { margin: 0; font-size: clamp(32px, 4vw, 52px); letter-spacing: -.045em; line-height: 1.15; }
+.scene-tabs, .flow-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 22px; }
+.scene-tabs a, .flow-tabs button { border: 1px solid var(--border); background: rgba(255,255,255,.72); color: var(--text-secondary); padding: 9px 16px; border-radius: 999px; transition: .2s ease; }
+.scene-tabs a[aria-selected="true"], .flow-tabs button[aria-selected="true"], .scene-tabs a:hover, .flow-tabs button:hover { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); box-shadow: 0 9px 20px rgba(74,144,226,.2); }
+.scenarios article[role="tabpanel"] { min-height: 390px; display: grid; grid-template-columns: 1fr .82fr; gap: 54px; align-items: center; padding: 38px 42px; border: 1px solid var(--border); border-radius: 28px; background: rgba(255,255,255,.78); box-shadow: 0 14px 36px rgba(55,100,150,.07); }
+.story-text h3 { font-size: clamp(26px, 3vw, 39px); line-height: 1.2; margin: 0 0 14px; letter-spacing: -.035em; }
+.story-text > p { color: var(--text-secondary); margin: 0; font-size: 16px; }
+blockquote { margin: 25px 0; padding: 18px 21px; border-left: 3px solid var(--brand-cyan); background: #f3f8ff; color: var(--brand-blue-deep); border-radius: 0 14px 14px 0; }
+blockquote p { margin: 0; font-size: 16px; }
+.scene-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; color: var(--brand-blue-deep); font-size: 14px; }
+.scene-meta details { position: relative; }
+.scene-meta summary { cursor: pointer; color: var(--brand-blue-dark); font-weight: 700; }
+.sample-popover { position: absolute; z-index: 4; width: min(360px, 75vw); left: 0; top: 28px; padding: 16px; background: white; border: 1px solid var(--border); border-radius: 15px; box-shadow: var(--shadow); color: var(--text-secondary); }
+.sample-popover p { margin: 0; font-size: 13px; }
+.sample-downloads { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.sample-downloads a, .sample-expand { border: 1px solid var(--border); background: var(--surface-soft); color: var(--brand-blue-dark); border-radius: 8px; padding: 6px 9px; font-size: 12px; }
+.story-art { min-height: 280px; }
+.art-surface { position: relative; height: 280px; overflow: hidden; border-radius: 24px; background: linear-gradient(145deg,#f9fcff,#e7f2ff 55%,#e4f8f1); border: 1px solid #cfe1f4; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.art-surface::before { content: ""; position: absolute; width: 250px; height: 250px; left: 16%; top: 13%; border-radius: 50%; background: radial-gradient(circle, rgba(74,144,226,.25), rgba(74,144,226,0) 68%); }
+.art-surface::after { content: ""; position: absolute; width: 320px; height: 100px; right: -58px; bottom: 25px; border: 1px solid rgba(101,199,165,.55); border-radius: 50%; transform: rotate(-23deg); }
+.art-chip { position: absolute; top: 22px; left: 22px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.8); color: var(--brand-blue-deep); font-size: 11px; font-weight: 800; letter-spacing: .07em; }
+.art-title { position: absolute; left: 26px; bottom: 31px; max-width: 240px; color: var(--brand-blue-deep); font-size: 18px; font-weight: 800; line-height: 1.35; }
+.art-line { position: absolute; height: 10px; left: 27px; border-radius: 8px; background: rgba(74,144,226,.2); }
+.art-line-1 { top: 92px; width: 44%; }
+.art-line-2 { top: 119px; width: 31%; background: rgba(101,199,165,.3); }
+.art-line-3 { top: 146px; width: 37%; background: rgba(244,180,95,.35); }
+.art-orb { position: absolute; width: 54px; height: 54px; top: 84px; right: 23%; border-radius: 50%; background: white; border: 7px solid rgba(103,201,216,.5); box-shadow: 0 0 0 10px rgba(74,144,226,.1); }
+.scene-fallback { text-align: center; margin: 24px 0 0; color: var(--text-secondary); font-size: 14px; }
+.scene-fallback a { color: var(--brand-blue-dark); font-weight: 700; }
+.process { background: linear-gradient(180deg, #eef6ff 0%, #f7fbff 100%); border-block: 1px solid var(--border); }
+.flow-tabs { margin-top: 27px; }
+.flow-tabs button { font-size: 14px; cursor: pointer; }
+.flow-path { border: 1px solid var(--border); background: rgba(255,255,255,.78); border-radius: 26px; padding: 28px 34px; }
+.flow-path ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0; margin: 0; list-style: none; counter-reset: flow; }
+.flow-path li { position: relative; padding: 16px 20px 18px 55px; border-radius: 16px; background: var(--surface-soft); border: 1px solid #e2edf8; counter-increment: flow; }
+.flow-path li::before { content: counter(flow); position: absolute; left: 17px; top: 17px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--brand-blue); font-weight: 800; }
+.flow-path h3 { margin: 0 0 3px; font-size: 17px; }
+.flow-path p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+.flow-prompt { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; padding-top: 19px; border-top: 1px dashed #cadced; }
+.flow-prompt p { margin: 0; color: var(--brand-blue-deep); font-weight: 600; }
+.setup { padding-bottom: 86px !important; }
+.setup-lead { color: var(--text-secondary); margin: 12px 0 0; }
+.setup-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 35px 0 26px; }
+.setup-steps li { padding: 24px; border-radius: 20px; background: white; border: 1px solid var(--border); }
+.setup-steps svg { width: 52px; height: 52px; stroke: var(--brand-blue-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.setup-steps h3 { margin: 12px 0 5px; font-size: 18px; }
+.setup-steps p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+.oneclick-install { padding: 24px 26px; background: var(--brand-blue-deep); color: white; border-radius: 20px; box-shadow: 0 18px 35px rgba(36,90,158,.2); }
+.oneclick-head { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+.oneclick-head strong { font-size: 18px; }
+.oneclick-head p { margin: 4px 0 0; color: rgba(255,255,255,.7); font-size: 13px; }
+.oneclick-head a { color: #bfe4ff; }
+.oneclick-os { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.oneclick-os button { border: 0; color: rgba(255,255,255,.78); background: transparent; border-radius: 999px; padding: 7px 12px; font-size: 12px; }
+.oneclick-os button[aria-pressed="true"] { background: white; color: var(--brand-blue-deep); }
+.oneclick-actions { display: flex; align-items: center; gap: 16px; margin-top: 17px; }
+.oneclick-actions .btn { background: white; color: var(--brand-blue-deep); box-shadow: none; }
+.oneclick-status { margin: 0; color: rgba(255,255,255,.72); font-size: 13px; }
+.first-task { margin-top: 26px; padding: 25px 28px; border: 1px solid var(--border); background: white; border-radius: 20px; }
+.first-task > a { color: var(--brand-blue); font-weight: 800; font-size: 13px; }
+.first-task p { margin: 10px 0 17px; color: var(--text-primary); font-size: 18px; }
+.reference-tools { padding-bottom: 96px; }
+.faq { padding: 30px 34px; border: 1px solid var(--border); border-radius: 24px; background: white; }
+.faq h2 { margin: 0 0 19px; font-size: 26px; }
+.faq details { border-top: 1px solid #e8f0f8; padding: 15px 0; }
+.faq details:first-child { border-top: 0; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { margin: 9px 0 0; color: var(--text-secondary); font-size: 14px; }
+.faq a { color: var(--brand-blue-dark); }
+.status { color: var(--brand-blue-dark); font-size: 13px; }
+.footer { padding: 54px 0 24px; color: rgba(255,255,255,.78); background: #203b5c; }
+.footer-grid { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1fr; gap: 36px; }
+.footer-heading { margin: 0 0 14px; color: white; font-size: 15px; }
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0; font-size: 13px; }
+.footer a { color: rgba(255,255,255,.78); }
+.footer a:hover { color: white; }
+.footer-col-qr { text-align: center; }
+.footer-qr-card { width: 112px; height: 112px; border-radius: 12px; background: repeating-linear-gradient(45deg,#eaf3ff 0,#eaf3ff 5px,#fff 5px,#fff 10px); display: grid; place-items: center; margin-left: auto; opacity: .85; }
+.footer-qr-card::before { content: ""; display: block; width: 72px; height: 72px; border: 3px solid var(--brand-blue-deep); background: white; opacity: .9; }
+.footer-qr-card img { display: none; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 27px; margin-top: 36px; border-top: 1px solid rgba(255,255,255,.14); font-size: 12px; }
+.footer-bottom p { margin: 0; max-width: 620px; }
+.copyright { text-align: right; }
+dialog { border: 0; border-radius: 18px; box-shadow: var(--shadow); max-width: min(680px, calc(100% - 32px)); }
+dialog::backdrop { background: rgba(26,52,80,.38); backdrop-filter: blur(5px); }
+@media (max-width: 900px) {
+  .nav { gap: 16px; }
+  #menu-toggle { display: grid; margin-left: auto; }
+  #site-menu { display: none; position: absolute; left: 24px; right: 24px; top: 67px; padding: 18px; flex-direction: column; align-items: stretch; background: white; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+  #site-menu.is-open { display: flex; }
+  .nav-links, .nav-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .nav-actions { margin-left: 0; }
+  .opening { grid-template-columns: 1fr; padding-top: 55px; }
+  .opening-copy { max-width: 650px; }
+  .reel { min-height: 360px; }
+  .reel-screen { min-height: 360px; }
+  .advantages .page-width { grid-template-columns: 1fr; gap: 24px; }
+  .scenarios article[role="tabpanel"] { grid-template-columns: 1fr; }
+  .story-art { order: -1; }
+  .flow-path ol, .setup-steps { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-col-support { grid-column: 1 / -1; }
+}
+@media (max-width: 580px) {
+  .wrap, .page-width { width: min(100% - 30px, 1160px); }
+  .wordmark span { display: none; }
+  .nav-download-btn { display: none; }
+  section.page-width, .process { padding: 65px 0; }
+  .opening { min-height: auto; padding: 48px 0 60px; }
+  .opening h1 { font-size: 50px; }
+  .lead { font-size: 16px; }
+  .reel, .reel-screen { min-height: 300px; }
+  .reel-card { left: 9%; top: 25%; }
+  .scenarios article[role="tabpanel"] { padding: 25px 20px; }
+  .flow-path { padding: 20px; }
+  .flow-prompt { align-items: flex-start; flex-direction: column; }
+  .oneclick-head, .oneclick-actions, .footer-bottom { align-items: flex-start; flex-direction: column; }
+  .copyright { text-align: left; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-col-support { grid-column: auto; }
+  .footer-col-qr { text-align: left; }
+  .footer-qr-card { margin-left: 0; }
+}
+</style>
+</head>
+<body id="product-home" class="product-site">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="wordmark" aria-label="小派 · 派森诺科研助手首页" href="/"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true" fill="none"><g stroke="#4A90E2" stroke-width="2.7" stroke-linecap="round"><path d="M5 14Q12 10 20 17Q28 10 35 14v18Q27 30 20 35Q12 30 5 32z" fill="#EAF3FF"/><path d="M20 18v16M21 9l2-6M28 10l5-4M13 8l-3-4M10 19l5 1m-5 5 5 1"/></g></svg><strong>小派</strong><span>派森诺科研助手</span></a>
+    <nav id="site-menu" aria-label="主导航">
+      <div class="nav-links">
+        <a href="/#stories">科研场景</a>
+        <a href="#stories">Skills 目录</a>
+        <a href="/#workflow">工作流程</a>
+        <a href="/#faq">常见问题</a>
+      </div>
+      <div class="nav-actions">
+        <a class="account-link" data-guest href="#faq"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>登录</a>
+        <a class="account-link" data-auth hidden href="#faq"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>我的令牌</a>
+        <a data-admin hidden href="#faq">管理</a>
+      </div>
+    </nav>
+    <a class="btn nav-download-btn" href="#start"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载</a>
+    <button type="button" id="menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="主菜单"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="opening page-width" aria-labelledby="cover-title">
+    <div class="opening-copy">
+      <h1 id="cover-title">读懂一篇论文，<br>讲好一场<span class="understroke">组会<svg viewBox="0 0 132 15" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="3" d="M3 11Q68 -1 129 7"/><path stroke-width="1.5" d="M30 13Q70 7 106 11"/></svg></span>。</h1>
+      <p class="lead">小派帮你查文献、读论文、做组会 PPT，<br>也覆盖研究设计、绘图、投稿与交底。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#start">下载基础版</a>
+        <a class="btn-secondary" href="#stories">探索科研场景</a>
+      </div>
+    </div>
+    <div class="reel">
+      <button type="button" class="reel-screen" id="watch" aria-label="播放完整短片《明天就要组会了》，48 秒" aria-haspopup="dialog">
+        <div class="reel-visual" aria-label="蓝白配色演示画面"><div class="reel-glow"></div><div class="reel-grid"></div><div class="reel-card" aria-hidden="true"><span class="reel-card-dot"></span></div><div class="reel-orbit orbit-a"></div><div class="reel-orbit orbit-b"></div></div>
+      </button>
+      <div class="reel-info">
+        <button type="button" class="reel-watch" data-full-film aria-haspopup="dialog"><span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4.6Q6 3 7.5 3.9L20 11.1Q21.4 12 20 12.9L7.5 20.1Q6 21 6 19.4Z"/></svg></span>观看完整短片 <time datetime="PT48S">00:48</time></button>
+        <button type="button" id="toggle-reel" aria-label="播放首屏预告" title="播放首屏预告"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4.6Q6 3 7.5 3.9L20 11.1Q21.4 12 20 12.9L7.5 20.1Q6 21 6 19.4Z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="3.5"><path d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <dialog id="film-dialog" aria-labelledby="film-title">
+    <div class="film-top">
+      <h2 id="film-title">明天就要组会了</h2>
+      <button type="button" id="close-film" aria-label="关闭演示" autofocus>×</button>
+    </div>
+    <div id="film-player"></div>
+    <p id="playback-status" class="status" role="status"></p>
+    <div class="film-actions">
+      <span>小派操作演示 · 【未执行科研核验】</span>
+      <div>
+        <div class="film-switcher" id="film-switcher" hidden>
+          <button type="button" id="film-prev" aria-label="上一个场景演示">‹</button>
+          <span id="film-count" aria-live="polite"></span>
+          <button type="button" id="film-next" aria-label="下一个场景演示">›</button>
+        </div>
+        <button type="button" class="line-action" id="film-copy">复制问法</button>
+        <a href="#stories" id="film-link">查看科研场景</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="sample-lightbox" class="sample-lightbox" aria-labelledby="sample-lb-title">
+    <div class="sample-lb-shell">
+      <div class="sample-lb-head">
+        <div class="sample-lb-title-wrap">
+          <span class="sample-lb-badge" id="sample-lb-badge">真实样稿</span>
+          <h2 id="sample-lb-title">真实样稿成果预览</h2>
+        </div>
+        <div class="sample-lb-head-controls">
+          <div class="sample-lb-switcher" id="sample-lb-switcher">
+            <button type="button" id="sample-lb-prev" aria-label="上一个场景样稿">‹</button>
+            <span id="sample-lb-count" aria-live="polite">1 / 7</span>
+            <button type="button" id="sample-lb-next" aria-label="下一个场景样稿">›</button>
+          </div>
+          <button type="button" id="close-sample-lb" class="sample-lb-close" aria-label="关闭样稿展板">×</button>
+        </div>
+      </div>
+      <div class="sample-lb-metrics" id="sample-lb-metrics" aria-label="真实文件实测指标"></div>
+      <div class="sample-lb-body" id="sample-lb-body" aria-live="polite">
+        <p class="sample-loading">正在解析真实样稿…</p>
+      </div>
+      <div class="sample-lb-foot">
+        <div class="sample-lb-note" id="sample-lb-note"></div>
+        <div class="sample-lb-actions">
+          <div class="sample-lb-downloads" id="sample-lb-downloads"></div>
+          <button type="button" class="line-action sample-lb-copy" id="sample-lb-copy">复制问法</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="advantages" aria-label="小派能帮你做什么">
+    <div class="page-width">
+      <article>
+        <svg viewBox="0 0 88 88" aria-hidden="true">
+          <path class="tint" d="M11 36q1-26 29-26t30 23q0 24-26 29T11 36"/>
+          <g transform="rotate(-9 44 44)"><path class="paper" d="M14 21h39v52H14z"/><path d="M20 29h22M20 36h26M20 43h16m-16 7h20m-20 7h25m-25 7h16"/></g>
+          <path d="M61 51 76 70" stroke-width="7"/><path stroke="#67C9D8" stroke-width="3.5" d="m63 54 13 16"/>
+          <circle cx="51" cy="39" r="17" class="paper"/><circle cx="51" cy="39" r="13"/><path d="M43 37h16m-16 6h10" stroke="#3B7BD6" stroke-width="2.5"/>
+        </svg>
+        <div><h2>查读文献有出处</h2><p>筛中英文摘要、沿 DOI 溯源，精读标页码中英对照。</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 88 88" aria-hidden="true">
+          <path class="tint" d="M9 47Q0 25 34 17t34 8Q88 57 53 70T9 47"/>
+          <path class="paper" d="M8 28q15-5 34 2 16-10 35-8l3 39q-19-2-36 7-19-6-34-2Z"/>
+          <path d="m42 30 2 38m-29-5q12-2 25 2m8-1q12-6 27-6M15 34q11-2 21 1M16 40q8-1 15 0m-15 6q10-1 19 1M17 53q11-1 19 1M51 49l19-4m-19 10 15-4"/>
+          <path fill="#F4B45F" d="m58 25 9-2 1 17-5-4-4 6Z"/><path stroke="#3B7BD6" stroke-width="3" d="m17 46 17 1"/>
+        </svg>
+        <div><h2>方案投稿到交底</h2><p>估算样本量、逐行查图注引文，笔记整成交底书。</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 88 88" aria-hidden="true">
+          <path class="tint" d="M15 49Q5 13 45 11t31 41q-2 14-29 19T15 49"/>
+          <path d="M43 12v9m0 35v9L27 77m16-12 16 12"/>
+          <path class="paper" d="M13 20h61v39H13Z"/><path fill="#67C9D8" d="M10 17h67v5H10z"/>
+          <path d="M22 29h25M22 35h15m-15 6h12m-12 6h9m11 4 8-10 7 4 10-14m-1 6 1-6-6 1"/>
+          <circle cx="50" cy="41" r="2.5" fill="#3B7BD6"/><circle cx="57" cy="45" r="2.5" fill="#3B7BD6"/>
+        </svg>
+        <div><h2>科研绘图与组会</h2><p>副本作图保护原表、保留脚本，论文直出组会 PPT。</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page-width scenarios" id="stories" aria-labelledby="stories-title">
+    <div class="section-title">
+      <p class="kicker">科研场景</p>
+      <h2 id="stories-title">今天，想让小派帮你做什么？</h2>
+    </div>
+    <nav class="scene-tabs" role="tablist" aria-label="选择科研场景">
+      <a role="tab" id="tab-literature-read" href="#literature-read" aria-controls="literature-read" aria-selected="true" tabindex="0" data-story-choice>读论文</a>
+      <a role="tab" id="tab-literature-search" href="#literature-search" aria-controls="literature-search" aria-selected="false" tabindex="-1" data-story-choice>找论文</a>
+      <a role="tab" id="tab-demo-psn-make-presentation" href="#demo-psn-make-presentation" aria-controls="demo-psn-make-presentation" aria-selected="false" tabindex="-1" data-story-choice>组会汇报</a>
+      <a role="tab" id="tab-demo-psn-plan-study" href="#demo-psn-plan-study" aria-controls="demo-psn-plan-study" aria-selected="false" tabindex="-1" data-story-choice>研究设计</a>
+      <a role="tab" id="tab-demo-psn-figures" href="#demo-psn-figures" aria-controls="demo-psn-figures" aria-selected="false" tabindex="-1" data-story-choice>图表绘制</a>
+      <a role="tab" id="tab-demo-psn-manuscript" href="#demo-psn-manuscript" aria-controls="demo-psn-manuscript" aria-selected="false" tabindex="-1" data-story-choice>投稿检查</a>
+      <a role="tab" id="tab-demo-psn-draft-tech-disclosure" href="#demo-psn-draft-tech-disclosure" aria-controls="demo-psn-draft-tech-disclosure" aria-selected="false" tabindex="-1" data-story-choice>技术交底</a>
+    </nav>
+    <article role="tabpanel" id="literature-read" aria-labelledby="tab-literature-read" data-story-panel data-lit-pane="read" data-film="psn-literature-read" data-prepare="附上英文论文" tabindex="0">
+      <div class="story-text">
+        <h3>读到关键结论，回到原文核对</h3>
+        <p>标出重点页码，把原文和译文并排放进 Word，保留原图与引文。</p>
+        <blockquote><p>“这篇论文主要讲了什么？帮我把重点标上页码，再做份中英对照的 Word。”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="这篇论文主要讲了什么？帮我把重点标上页码，再做份中英对照的 Word。">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="reading">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl" href="#samples/psn-sample-bilingual-reading.docx" download>下载双语精读稿 · Word</a>
+                </div>
+                <p class="sample-note">原图来自 Yang 等（2024），第 3 页 Scheme 1，CC BY 4.0。<a href="https://doi.org/10.1038/s41392-024-01859-4" target="_blank" rel="noopener noreferrer">论文出处</a> · 【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="红色花朵从翻开的书中长出，茎上是 DNA 双螺旋" aria-label="红色花朵从翻开的书中长出，茎上是 DNA 双螺旋"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <article role="tabpanel" id="literature-search" aria-labelledby="tab-literature-search" data-story-panel data-lit-pane="search" data-film="psn-literature" data-prepare="写下主题或关键词即可" tabindex="0" hidden>
+      <div class="story-text">
+        <h3>这个方向，最近有哪些论文值得读？</h3>
+        <p>按主题筛中英文摘要，附 DOI、期刊官网或 PubMed 链接核对出处。</p>
+        <blockquote><p>“最近有哪些用空间转录组研究肿瘤免疫微环境的论文？帮我挑几篇看看。”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="最近有哪些用空间转录组研究肿瘤免疫微环境的论文？帮我挑几篇看看。">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="literature">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl" href="#samples/psn-sample-literature.md" download>下载文献题录与摘要 · Markdown</a>
+                </div>
+                <p class="sample-note">【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="研究者用显微镜观察硅藻" aria-label="研究者用显微镜观察硅藻"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <article role="tabpanel" id="demo-psn-make-presentation" aria-labelledby="tab-demo-psn-make-presentation" data-story-panel data-film="psn-make-presentation" data-prepare="附上要讲的论文" tabindex="0" hidden>
+      <div class="story-text">
+        <h3>明天组会，这篇论文该怎么讲？</h3>
+        <p>按问题、证据和讨论生成可编辑 PPT，保留原图、出处与逐页讲稿。</p>
+        <blockquote><p>“明天组会要讲这篇论文，帮我做个 PPT 吧。”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="明天组会要讲这篇论文，帮我做个 PPT 吧。">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="slides">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl" href="#samples/psn-sample-meeting-slides.pptx" download>下载 10 页组会 PPT · PPTX</a>
+                </div>
+                <p class="sample-note">原图来自 Yang 等（2024），第 3 页 Scheme 1，CC BY 4.0。<a href="https://doi.org/10.1038/s41392-024-01859-4" target="_blank" rel="noopener noreferrer">论文出处</a> · 【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="摊开的期刊旁摆着一份演讲提纲" aria-label="摊开的期刊旁摆着一份演讲提纲"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <article role="tabpanel" id="demo-psn-plan-study" aria-labelledby="tab-demo-psn-plan-study" data-story-panel data-film="psn-plan-study" data-prepare="说明分组与观察指标" tabindex="0" hidden>
+      <div class="story-text">
+        <h3>分成两组，每组需要多少样本？</h3>
+        <p>核对预期差异与脱落率，把样本量依据写进方案初稿（实施前请复核伦理）。</p>
+        <blockquote><p>“这次实验分两组，每组得准备多少只小鼠？”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="这次实验分两组，每组得准备多少只小鼠？">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="plan">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl" href="#samples/psn-sample-study-plan.docx" download>下载研究方案 · Word</a>
+                </div>
+                <p class="sample-note">【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="对照摆放的两张组织切片" aria-label="对照摆放的两张组织切片"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <article role="tabpanel" id="demo-psn-figures" aria-labelledby="tab-demo-psn-figures" data-story-panel data-film="psn-figures" data-prepare="附上差异分析表" tabindex="0" hidden>
+      <div class="story-text">
+        <h3>差异基因表里，哪些基因值得标出来？</h3>
+        <p>副本作图保护原表，输出可编辑矢量图与复现脚本，可续做简报和 PPT。</p>
+        <blockquote><p>“帮我用这张表画个火山图，标出差异最显著的几个基因。”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="帮我用这张表画个火山图，标出差异最显著的几个基因。">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="svg" data-repro-src="/assets/samples/psn-sample-volcano-reproduce.py">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl is-active" data-svg-label="火山图" href="#samples/psn-sample-volcano.svg" download>火山图 · SVG</a>
+                  <a class="sample-dl" data-svg-label="双栏组图" href="#samples/psn-sample-figure1.svg" download>双栏组图 · SVG</a>
+                  <a class="sample-dl" data-svg-label="流程图" href="#samples/psn-sample-workflow.svg" download>流程图 · SVG</a>
+                  <a class="sample-dl" href="#samples/psn-sample-volcano-reproduce.py" download>复现脚本 · PY</a>
+                </div>
+                <p class="sample-note">悬浮切换三张矢量原图，点「放大细看」可无损缩放并查看复现脚本 · 【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="实验记录纸与散点图的手绘插画" aria-label="实验记录纸与散点图的手绘插画"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <article role="tabpanel" id="demo-psn-manuscript" aria-labelledby="tab-demo-psn-manuscript" data-story-panel data-film="psn-manuscript" data-prepare="附上论文稿件" tabindex="0" hidden>
+      <div class="story-text">
+        <h3>投稿之前，图注和引文都齐了吗？</h3>
+        <p>按原稿行号列出图号、引文和占位符问题，逐条核对不漏项。</p>
+        <blockquote><p>“准备投稿了，帮我看看这篇稿子还有什么问题。”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="准备投稿了，帮我看看这篇稿子还有什么问题。">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="audit">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl" href="#samples/psn-sample-submission.md" download>下载投稿检查报告 · Markdown</a>
+                </div>
+                <p class="sample-note">【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="论文稿纸连着一张核查清单" aria-label="论文稿纸连着一张核查清单"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <article role="tabpanel" id="demo-psn-draft-tech-disclosure" aria-labelledby="tab-demo-psn-draft-tech-disclosure" data-story-panel data-film="psn-draft-tech-disclosure" data-prepare="附上研发笔记" tabindex="0" hidden>
+      <div class="story-text">
+        <h3>零散的研发笔记，怎么写成交底书？</h3>
+        <p>按技术问题、方案与效果整理 Word 草稿，单列待补事项（不含新颖性法律审查）。</p>
+        <blockquote><p>“我想用这个方法申请专利，能帮我把这些笔记整理一下吗？”</p></blockquote>
+        <div class="scene-actions">
+          <button type="button" class="btn story-copy" data-copy-text="我想用这个方法申请专利，能帮我把这些笔记整理一下吗？">复制问法</button>
+        </div>
+        <div class="scene-meta">
+          <a href="#start">如何安装小派</a>
+          <details>
+            <summary>真实样稿</summary>
+            <div class="sample-popover" data-sample-kind="disclosure">
+              <div class="sample-live" aria-live="polite"><p class="sample-loading">正在读取真实样稿…</p></div>
+              <div class="sample-foot">
+                <div class="sample-downloads">
+                  <button type="button" class="sample-expand" data-open-lightbox>放大细看</button>
+                  <a class="sample-dl" href="#samples/psn-sample-tech-disclosure.docx" download>下载技术交底书草稿 · Word</a>
+                </div>
+                <p class="sample-note">【未执行科研核验】</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="story-art" data-label="并排的叶片标本和手绘观察记录" aria-label="并排的叶片标本和手绘观察记录"><div class="art-surface" aria-hidden="true"><span class="art-line art-line-1"></span><span class="art-line art-line-2"></span><span class="art-line art-line-3"></span><span class="art-orb"></span></div></div>
+    </article>
+    <div class="scene-preview" id="scene-preview" hidden>
+      <button type="button" class="scene-screen" id="watch-scene-preview" aria-label="播放当前场景完整演示" aria-haspopup="dialog">
+        <div class="scene-visual-placeholder"></div>
+      </button>
+      <button type="button" class="scene-toggle" id="toggle-scene" aria-label="播放场景预览" title="播放场景预览">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.6Q6 3 7.5 3.9L20 11.1Q21.4 12 20 12.9L7.5 20.1Q6 21 6 19.4Z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+    </div>
+    <p class="scene-fallback">没看到你的任务？<a href="#stories">查看全部 7 项能力与问法</a></p>
+  </section>
+
+  <section class="process" id="workflow" aria-labelledby="process-title">
+    <div class="page-width" id="recipes">
+      <div class="section-title">
+        <p class="kicker">工作流程</p>
+        <h2 id="process-title">一句话，串起几步科研任务</h2>
+      </div>
+      <div class="flow-tabs" role="tablist" aria-label="选择工作流程">
+        <button type="button" role="tab" id="route-1" aria-selected="true" aria-controls="flow-1" tabindex="0">每周组会</button>
+        <button type="button" role="tab" id="route-0" aria-selected="false" aria-controls="flow-0" tabindex="-1">开题立项</button>
+        <button type="button" role="tab" id="route-2" aria-selected="false" aria-controls="flow-2" tabindex="-1">数据到初稿</button>
+        <button type="button" role="tab" id="route-3" aria-selected="false" aria-controls="flow-3" tabindex="-1">投稿前检查</button>
+        <button type="button" role="tab" id="route-4" aria-selected="false" aria-controls="flow-4" tabindex="-1">收到审稿意见</button>
+      </div>
+      <article class="flow-path" role="tabpanel" id="flow-1" aria-labelledby="route-1" data-prepare="附上要讲的论文">
+        <ol>
+          <li><h3>精读论文</h3><p>理清研究问题、方法与核心发现。</p></li>
+          <li><h3>选出关键图</h3><p>挑出关键图表并标上原文页码。</p></li>
+          <li><h3>整理汇报</h3><p>生成可编辑组会 PPT 与讨论问题。</p></li>
+        </ol>
+        <div class="flow-prompt">
+          <p>这周组会要讲这篇论文。先帮我理清重点，再做成 PPT。</p>
+          <button type="button" class="line-action" data-copy-steps>复制问法和步骤</button>
+        </div>
+      </article>
+      <article class="flow-path" role="tabpanel" id="flow-0" aria-labelledby="route-0" data-prepare="写下研究方向或课题背景" hidden>
+        <ol>
+          <li><h3>梳理文献</h3><p>筛选相关论文，附主要发现与链接。</p></li>
+          <li><h3>明确问题</h3><p>找出研究空白，确定要回答的问题。</p></li>
+          <li><h3>起草方案</h3><p>整理分组、样本量依据与实验流程。</p></li>
+        </ol>
+        <div class="flow-prompt">
+          <p>我在准备开题，帮我梳理一下相关研究，再看看实验该怎么设计。</p>
+          <button type="button" class="line-action" data-copy-steps>复制问法和步骤</button>
+        </div>
+      </article>
+      <article class="flow-path" role="tabpanel" id="flow-2" aria-labelledby="route-2" data-prepare="附上实验数据表" hidden>
+        <ol>
+          <li><h3>读懂数据</h3><p>核对表里的分组和统计指标。</p></li>
+          <li><h3>选图表</h3><p>绘制矢量图、写图注并保留脚本。</p></li>
+          <li><h3>写结果段落</h3><p>对照数字起草结果，缺项单独标出。</p></li>
+        </ol>
+        <div class="flow-prompt">
+          <p>先把这张表里最重要的结果画成图，再帮我写一段结果描述。</p>
+          <button type="button" class="line-action" data-copy-steps>复制问法和步骤</button>
+        </div>
+      </article>
+      <article class="flow-path" role="tabpanel" id="flow-3" aria-labelledby="route-3" data-prepare="附上论文稿件并说明目标期刊" hidden>
+        <ol>
+          <li><h3>确认要求</h3><p>核对目标期刊与稿件类型规范。</p></li>
+          <li><h3>核对材料</h3><p>检查正文、图表、引文和附件。</p></li>
+          <li><h3>列出修改项</h3><p>按位置列问题，待核要求单独标注。</p></li>
+        </ol>
+        <div class="flow-prompt">
+          <p>我要投稿了，帮我对照目标期刊的要求，看看这篇稿子还缺什么。</p>
+          <button type="button" class="line-action" data-copy-steps>复制问法和步骤</button>
+        </div>
+      </article>
+      <article class="flow-path" role="tabpanel" id="flow-4" aria-labelledby="route-4" data-prepare="附上审稿意见和当前稿件" hidden>
+        <ol>
+          <li><h3>拆解意见</h3><p>逐条归类审稿人关注的核心问题。</p></li>
+          <li><h3>核对证据</h3><p>区分可直接解释与需补证据的条目。</p></li>
+          <li><h3>起草回复</h3><p>生成逐条回复，待补项单独列明。</p></li>
+        </ol>
+        <div class="flow-prompt">
+          <p>审稿意见回来了，帮我看看哪些要补实验，哪些改文字就行。</p>
+          <button type="button" class="line-action" data-copy-steps>复制问法和步骤</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page-width setup" id="start" aria-labelledby="steps-title">
+    <div class="section-title">
+      <p class="kicker">安装指南</p>
+      <h2 id="steps-title">三步开始使用小派</h2>
+      <p class="setup-lead">装在 AI 桌面工作台里运行（推荐 WorkBuddy）。</p>
+    </div>
+    <ol class="setup-steps">
+      <li>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path fill="#F5F9FF" d="M5 13h16l5 5h20v25H5Z"/><path class="tint" d="M5 43l5-19h38l-5 19z"/><path d="M33 5v13m-5-5 5 5 5-5M15 30h10"/></svg>
+        <h3>复制安装指令</h3><p>点下方按钮复制（未登录先跳登录）。</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="8" width="44" height="35" rx="4" class="paper"/><path d="M4 17h44M10 13h1m5 0h1m5 0h1"/><path class="tint" d="m22 24 12 6-12 6z"/></svg>
+        <h3>粘贴自动安装</h3><p>在 WorkBuddy 新建任务粘贴发送，点「允许」。</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path class="paper" d="M5 10h42v28H20L9 45v-7H5Z"/><path d="M13 20h24M13 27h15"/><circle cx="40" cy="35" r="9" class="tint"/><path d="m36 35 3 3 5-6"/></svg>
+        <h3>重启发第一问</h3><p>重开工作台，<span id="prepare-task">附上英文论文</span>，发送下方问法。</p>
+      </li>
+    </ol>
+    <div class="oneclick-install" id="oneclick-install">
+      <div class="oneclick-head">
+        <div>
+          <strong>一键自动安装</strong>
+          <p>支持 Windows 与 macOS · <a href="#start">或去下载页手动下载</a></p>
+        </div>
+        <div class="oneclick-os" role="group" aria-label="选择电脑系统">
+          <button type="button" data-install-os="windows" aria-pressed="true">Windows</button>
+          <button type="button" data-install-os="macos" aria-pressed="false">macOS</button>
+        </div>
+      </div>
+      <div class="oneclick-actions">
+        <button type="button" class="btn" id="copy-wb-install">复制给 WorkBuddy 一键安装</button>
+        <p class="oneclick-status" id="wb-install-status" role="status" aria-live="polite"></p>
+      </div>
+      <pre class="oneclick-fallback" id="wb-install-fallback" hidden></pre>
+    </div>
+    <div class="first-task">
+      <a href="#stories" id="task-label">读论文</a>
+      <p id="first-task-prompt">这篇论文主要讲了什么？帮我把重点标上页码，再做份中英对照的 Word。</p>
+      <button type="button" class="btn" id="first-copy">复制问法</button>
+    </div>
+  </section>
+
+<div class="wrap reference-tools">
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">常见问题</h2>
+  <div>
+    <details><summary>在哪里使用小派？</summary><p>网页用于看演示、验样稿和复制问法。<a href="#start">安装小派</a>后，在 WorkBuddy 新建任务粘贴问法即可使用。</p></details>
+    <details><summary>一键安装没成功或工作台没反应怎么办？</summary><p>部分模型能力较弱或未开启终端权限的 Agent 可能无法自动执行安装指令。遇到这种情况请直接前往<a href="/download#download">下载页手动下载安装包</a>，解压后 Windows 双击 <code>Start-PSN-Install.cmd</code>（macOS 双击 <code>Start-PSN-Install-macOS.command</code>）完成离线安装。</p></details>
+    <details id="quota"><summary>查文献和精读分别要提供什么？</summary><p>查文献输入主题即可（同网络出口每分钟限 20 次）；精读请附上论文，输出带页码重点与中英对照。</p></details>
+    <details><summary>小派能替我确认科研结论吗？</summary><p>不能。小派协助整理材料、生成初稿与查结构，原始数据、引文和统计结论需人工核验。</p></details>
+    <details><summary>什么时候需要登录？</summary><p>浏览网页、看演示和真实样稿无需登录；点击下载安装包、一键安装或设备授权时需要登录。</p></details>
+    <details><summary>安装失败或升级怎么处理？</summary><p>重新运行包内安装器即可自动备份与回滚，请勿手动覆盖旧目录；授权令牌可在<a href="#faq">我的令牌</a>中随时吊销。</p></details>
+  </div>
+</section>
+<p id="page-status" class="status" role="status"></p>
+</div>
+
+
+</main><footer class="footer product-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-col-support">
+        <h3 class="footer-heading">联系支持</h3>
+        <ul class="footer-contact-list" id="support-contact"><li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:021-80118168">客服电话 021-80118168</a></li><li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:market@personalbio.cn">联系客服邮箱 market@personalbio.cn</a></li><li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>上海市徐汇区华发路899弄1号A2#楼13层</span></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">产品导航</h3>
+        <ul class="footer-nav-list">
+          <li><a href="#stories">Skills 目录</a></li>
+          <li><a href="#start">下载与安装</a></li>
+          <li><a href="/download#changelog">更新记录</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">账号服务</h3>
+        <ul class="footer-nav-list">
+          <li><a href="#faq">设备授权</a></li>
+          <li><a href="#faq">我的令牌</a></li>
+          <li data-admin hidden><a href="#faq">管理统计</a></li>
+          <li data-auth hidden><button type="button" class="text-link footer-logout-btn" data-logout>退出登录</button></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col-qr">
+        <h3 class="footer-heading">关注微信公众号</h3>
+        <div class="footer-qr-card">
+          <img src="/assets/psn-wechat-qr.png" alt="上海派森诺生物科技微信公众号二维码" width="112" height="112" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="legal">基础版为内部测试版本，科研结论需人工核验；下载安装包不转移论文与数据使用权。</p>
+      <div class="copyright">© 2026 上海派森诺生物科技股份有限公司 · 派森诺科研助手 · <span data-user></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const status = document.getElementById('page-status');
+  const setStatus = (message) => { if (status) { status.textContent = message; clearTimeout(window.__statusTimer); window.__statusTimer = setTimeout(() => status.textContent = '', 2600); } };
+  const tabs = [...document.querySelectorAll('[data-story-choice]')];
+  const panels = [...document.querySelectorAll('[data-story-panel]')];
+  function selectStory(id) {
+    tabs.forEach(tab => { const active = tab.getAttribute('aria-controls') === id; tab.setAttribute('aria-selected', active); tab.tabIndex = active ? 0 : -1; });
+    panels.forEach(panel => panel.hidden = panel.id !== id);
+  }
+  tabs.forEach(tab => tab.addEventListener('click', (event) => { event.preventDefault(); selectStory(tab.getAttribute('aria-controls')); history.replaceState(null, '', '#' + tab.getAttribute('aria-controls')); }));
+  const flowTabs = [...document.querySelectorAll('.flow-tabs [role="tab"]')];
+  const flowPanels = [...document.querySelectorAll('.flow-path')];
+  flowTabs.forEach(tab => tab.addEventListener('click', () => {
+    flowTabs.forEach(t => { const active = t === tab; t.setAttribute('aria-selected', active); t.tabIndex = active ? 0 : -1; });
+    flowPanels.forEach(panel => panel.hidden = panel.id !== tab.getAttribute('aria-controls'));
+  }));
+  document.querySelectorAll('[data-copy-text]').forEach(button => button.addEventListener('click', async () => {
+    const value = button.getAttribute('data-copy-text');
+    try { await navigator.clipboard.writeText(value); setStatus('问法已复制'); button.textContent = '已复制'; setTimeout(() => button.textContent = '复制问法', 1600); }
+    catch { setStatus('浏览器未允许复制，请手动选择文字'); }
+  }));
+  document.querySelectorAll('[data-copy-steps]').forEach(button => button.addEventListener('click', async () => {
+    const prompt = button.parentElement?.previousElementSibling?.textContent?.trim() || '';
+    try { await navigator.clipboard.writeText(prompt); setStatus('流程问法已复制'); button.textContent = '已复制'; setTimeout(() => button.textContent = '复制问法和步骤', 1600); }
+    catch { setStatus('浏览器未允许复制，请手动选择文字'); }
+  }));
+  const menuToggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('site-menu');
+  menuToggle?.addEventListener('click', () => { const open = menu.classList.toggle('is-open'); menuToggle.setAttribute('aria-expanded', open); menuToggle.querySelectorAll('svg').forEach((svg, i) => svg.style.display = i === (open ? 1 : 0) ? '' : 'none'); });
+  document.querySelectorAll('.oneclick-os button').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.oneclick-os button').forEach(b => b.setAttribute('aria-pressed', b === btn)); setStatus('已切换到 ' + btn.textContent + ' 安装示例'); }));
+  document.getElementById('copy-wb-install')?.addEventListener('click', () => setStatus('这是配色参考页，安装按钮保留为视觉示意'));
+  document.getElementById('first-copy')?.addEventListener('click', async () => { const p = document.getElementById('first-task-prompt')?.textContent || ''; try { await navigator.clipboard.writeText(p); setStatus('第一问已复制'); } catch { setStatus('浏览器未允许复制，请手动选择文字'); } });
+  document.querySelectorAll('a[href^="/"]').forEach(a => a.addEventListener('click', (event) => { event.preventDefault(); setStatus('这是独立配色参考页，功能链接保留为示意'); }));
+})();
+</script>
+</body></html>
